@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 def f(x):
     return np.exp(x) - 3 * x
@@ -34,3 +35,18 @@ for a, b in intervals:
 
 for a, b in [(0.6, 0.65), (0.5, 1.0), (0.0, 1.4)]:
     print(a, b, "итераций:", bisection(a, b, 1e-6)[1])
+
+x_dense = np.linspace(0, 2, 300)
+roots = [bisection(a, b, 1e-12)[0] for a, b in intervals]
+plt.plot(x_dense, f(x_dense), 'b-', label='f(x) = e^x − 3x')
+plt.plot(xs, f(xs), 'ko', label='точки табулирования')
+plt.plot(roots, [0, 0], 'r*', markersize=12, label='корни')
+for a, b in intervals:
+    plt.axvspan(a, b, color='green', alpha=0.15)
+plt.axhline(0, color='gray', lw=0.8)
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.title('Локализация корней f(x) = e^x − 3x')
+plt.xlabel('x')
+plt.ylabel('f(x)')
+plt.show()
